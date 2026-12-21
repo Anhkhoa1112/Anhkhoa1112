@@ -1,0 +1,120 @@
+{
+  "username": "Anhkhoa1112",
+  "shortName": "ANHKHOA",
+  "fullName": "Nguyen Hoang Anh Khoa",
+  "role": "Backend developer building .NET & Spring Boot systems",
+  "location": "Thu Duc, TP. HCM, Vietnam",
+  "photo": "avatar.jpg.jpg",
+  "theme": {
+    "light": {
+      "card": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "secondaryText": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+    },
+    "dark": {
+      "card": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "secondaryText": "#A98F8B",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+    }
+  },
+  "about": [
+    {
+      "message": "feat: scale ThinkAI backend with Redis chat & AI health checks",
+      "date": "2026-12"
+    },
+    {
+      "message": "feat: ship Workflow Engine & SLA workers at Ung Buou Hospital",
+      "date": "2026-07"
+    },
+    {
+      "message": "chore: semifinalist at IT Got Talent 2025 competition",
+      "date": "2025"
+    },
+    {
+      "message": "init: backend dev path at HCMC Univ. of Technology (GPA 3.25)",
+      "date": "2022"
+    }
+  ],
+  "stack": [
+    { "name": "C#", "icon": "csharp" },
+    { "name": ".NET", "icon": "dotnet" },
+    { "name": "Java", "icon": "java" },
+    { "name": "Spring Boot", "icon": "springboot" },
+    { "name": "Node.js", "icon": "nodedotjs" },
+    { "name": "SQL Server", "icon": "sqlserver" },
+    { "name": "MySQL", "icon": "mysql" },
+    { "name": "Redis", "icon": "redis" },
+    { "name": "Neo4j", "icon": "neo4j" },
+    { "name": "Docker", "icon": "docker" },
+    { "name": "Git", "icon": "git" },
+    { "name": "Actions", "icon": "githubactions" },
+    { "name": "JWT", "icon": "jsonwebtokens" },
+    { "name": "Swagger", "icon": "swagger" },
+    { "name": "Railway", "icon": "railway" },
+    { "name": "Aiven", "icon": "aiven" }
+  ],
+  "projects": [
+    {
+      "name": "QLQTDT",
+      "url": "https://github.com/Anhkhoa1112/QLQTDT",
+      "description": "Hospital workflow engine & RESTful APIs with dynamic RBAC, SLA background workers, and FTP file security.",
+      "language": "C#",
+      "languageColor": "#178600",
+      "tags": ["ASP.NET Core", "SQL Server", "Docker"]
+    },
+    {
+      "name": "thinkai-backend",
+      "url": "https://github.com/ThinkAI-team/thinkai-backend",
+      "description": "E-learning backend featuring JWT HttpOnly auth, Redis chat, unified search, and Neo4j/AI health checks.",
+      "language": "Java",
+      "languageColor": "#B07219",
+      "tags": ["Spring Boot", "Redis", "MySQL"]
+    },
+    {
+      "name": "Anhkhoa1112",
+      "url": "https://github.com/Anhkhoa1112/Anhkhoa1112",
+      "description": "Animated SVG GitHub profile README generated with Node.js, pure CSS keyframes, and subset JetBrains Mono.",
+      "language": "JavaScript",
+      "languageColor": "#F1E05A",
+      "tags": ["Node.js", "SVG", "Actions"]
+    },
+    {
+      "name": "more-repositories",
+      "url": "https://github.com/Anhkhoa1112?tab=repositories",
+      "description": "Browse all public repositories, experiments, and coursework — replace with a 4th featured repo in config.json.",
+      "language": "C#",
+      "languageColor": "#178600",
+      "tags": ["Backend", "APIs", "GitHub"]
+    }
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "value": "@Anhkhoa1112",
+      "url": "https://github.com/Anhkhoa1112",
+      "icon": "github"
+    },
+    {
+      "label": "Email",
+      "value": "khoanguyen1.140490",
+      "url": "mailto:khoanguyen1.140490@gmail.com",
+      "icon": "gmail"
+    },
+    {
+      "label": "Alt Email",
+      "value": "hoanganhkhoa160404",
+      "url": "mailto:hoanganhkhoa160404@gmail.com",
+      "icon": "mail"
+    },
+    {
+      "label": "Repositories",
+      "value": "All public repos",
+      "url": "https://github.com/Anhkhoa1112?tab=repositories",
+      "icon": "git"
+    }
+  ]
+}
