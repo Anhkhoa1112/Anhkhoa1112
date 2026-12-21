@@ -5,6 +5,24 @@
   "role": "Backend developer building .NET & Spring Boot systems",
   "location": "Thu Duc, TP. HCM, Vietnam",
   "photo": "avatar.jpg.jpg",
+  "languages": {
+    "exclude": [
+      "Jupyter Notebook",
+      "HTML",
+      "CSS",
+      "SCSS",
+      "Less",
+      "CMake",
+      "Batchfile",
+      "Dockerfile",
+      "Makefile",
+      "Procfile"
+    ],
+    "includeRepos": [
+      "Anhkhoa1112/QLQTDT",
+      "ThinkAI-team/thinkai-backend"
+    ]
+  },
   "theme": {
     "light": {
       "card": "#FBF3EC",

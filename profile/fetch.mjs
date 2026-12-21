@@ -61,6 +61,7 @@ const REPOS_QUERY = `
           endCursor
         }
         nodes {
+          nameWithOwner
           name
           stargazerCount
           languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
@@ -71,6 +72,49 @@ const REPOS_QUERY = `
                 color
               }
             }
+          }
+        }
+      }
+    }
+  }
+`;
+
+const CONTRIBUTED_REPOS_QUERY = `
+  query($login: String!) {
+    user(login: $login) {
+      repositoriesContributedTo(
+        first: 100
+        contributionTypes: [COMMIT, PULL_REQUEST]
+        includeUserRepositories: false
+        privacy: PUBLIC
+      ) {
+        nodes {
+          nameWithOwner
+          languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
+            edges {
+              size
+              node {
+                name
+                color
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
+const SINGLE_REPO_QUERY = `
+  query($owner: String!, $name: String!) {
+    repository(owner: $owner, name: $name) {
+      nameWithOwner
+      languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
+        edges {
+          size
+          node {
+            name
+            color
           }
         }
       }
@@ -165,29 +209,64 @@ async function main() {
     throw new Error(`GitHub user "${login}" not found.`);
   }
 
+  const excludedLangs = new Set(
+    (config.languages?.exclude || ['Jupyter Notebook']).map((name) => name.toLowerCase().trim())
+  );
+  const includeRepos = Array.isArray(config.languages?.includeRepos) ? config.languages.includeRepos : [];
+
   let cursor = null;
   let hasNextPage = true;
   let totalStars = 0;
+  const seenRepos = new Set();
   const languageMap = new Map();
+
+  function addRepoLanguages(repo) {
+    if (!repo?.nameWithOwner || seenRepos.has(repo.nameWithOwner.toLowerCase())) return;
+    seenRepos.add(repo.nameWithOwner.toLowerCase());
+    for (const edge of repo.languages?.edges || []) {
+      const name = edge.node?.name;
+      const size = edge.size || 0;
+      const color = edge.node?.color || '#888888';
+      if (!name || size <= 0) continue;
+      if (excludedLangs.has(name.toLowerCase().trim())) continue;
+      const prev = languageMap.get(name) || { name, size: 0, color };
+      prev.size += size;
+      if (!prev.color && color) prev.color = color;
+      languageMap.set(name, prev);
+    }
+  }
 
   while (hasNextPage) {
     const repoData = await graphql(token, REPOS_QUERY, { login, cursor });
     const repoConn = repoData.user.repositories;
     for (const repo of repoConn.nodes || []) {
       totalStars += repo.stargazerCount || 0;
-      for (const edge of repo.languages?.edges || []) {
-        const name = edge.node?.name;
-        const size = edge.size || 0;
-        const color = edge.node?.color || '#888888';
-        if (!name || size <= 0) continue;
-        const prev = languageMap.get(name) || { name, size: 0, color };
-        prev.size += size;
-        if (!prev.color && color) prev.color = color;
-        languageMap.set(name, prev);
-      }
+      addRepoLanguages(repo);
     }
     hasNextPage = Boolean(repoConn.pageInfo?.hasNextPage);
     cursor = repoConn.pageInfo?.endCursor || null;
+  }
+
+  // Also include public org/collaborator repos where the user contributed commits or PRs
+  try {
+    const contribData = await graphql(token, CONTRIBUTED_REPOS_QUERY, { login });
+    for (const repo of contribData.user?.repositoriesContributedTo?.nodes || []) {
+      addRepoLanguages(repo);
+    }
+  } catch (err) {
+    console.warn(`Warning: could not fetch contributed repositories: ${err.message}`);
+  }
+
+  // Also include explicitly listed repos (e.g., team forks or org backends in config.languages.includeRepos)
+  for (const slug of includeRepos) {
+    const [owner, name] = String(slug).split('/');
+    if (!owner || !name) continue;
+    try {
+      const extraData = await graphql(token, SINGLE_REPO_QUERY, { owner, name });
+      addRepoLanguages(extraData.repository);
+    } catch (err) {
+      console.warn(`Warning: could not fetch included repo "${slug}": ${err.message}`);
+    }
   }
 
   const totalLangSize = Array.from(languageMap.values()).reduce((sum, l) => sum + l.size, 0);

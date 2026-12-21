@@ -227,11 +227,12 @@ function buildSampleData(login) {
       repos: 14,
     },
     languages: [
-      { name: 'C#', percent: 44, color: '#178600' },
-      { name: 'Java', percent: 26, color: '#B07219' },
-      { name: 'JavaScript', percent: 16, color: '#F1E05A' },
-      { name: 'SQL', percent: 9, color: '#E38C00' },
-      { name: 'Dockerfile', percent: 5, color: '#384D54' },
+      { name: 'Java', percent: 29, color: '#B07219' },
+      { name: 'C#', percent: 26, color: '#178600' },
+      { name: 'TypeScript', percent: 25, color: '#3178C6' },
+      { name: 'Dart', percent: 6, color: '#00B4AB' },
+      { name: 'PHP', percent: 5, color: '#4F5D95' },
+      { name: 'Other', percent: 9, color: '#9E8C88' },
     ],
     calendar: {
       totalContributions,
@@ -866,10 +867,12 @@ function renderStatsCard({ data, palette }) {
 // =========================================================================
 // CARD 5: LANGUAGES (half width 630 x 350, 10x10 waffle grid)
 // =========================================================================
-function renderLanguagesCard({ data, palette }) {
+function renderLanguagesCard({ config, data, palette }) {
   const W = 630;
   const H = 350;
-  const items = allocateWaffle(data.languages);
+  const excluded = new Set((config.languages?.exclude || []).map((n) => n.toLowerCase().trim()));
+  const filteredLangs = (data.languages || []).filter((l) => !excluded.has(String(l.name || '').toLowerCase().trim()));
+  const items = allocateWaffle(filteredLangs);
 
   const cellSize = 20;
   const cellGap = 4;
@@ -1396,7 +1399,7 @@ async function main() {
     jobs.push({ name: `about-${mode}.svg`, spec: renderAboutCard({ config, palette }) });
     jobs.push({ name: `stack-${mode}.svg`, spec: renderStackCard({ config, palette }) });
     jobs.push({ name: `stats-${mode}.svg`, spec: renderStatsCard({ data, palette }) });
-    jobs.push({ name: `languages-${mode}.svg`, spec: renderLanguagesCard({ data, palette }) });
+    jobs.push({ name: `languages-${mode}.svg`, spec: renderLanguagesCard({ config, data, palette }) });
     jobs.push({ name: `streak-${mode}.svg`, spec: renderStreakCard({ data, palette, mode }) });
     jobs.push({ name: `projects-heading-${mode}.svg`, spec: renderProjectsHeadingCard({ config, palette }) });
 
